@@ -1,5 +1,6 @@
 import 'package:absensi/core/core.dart';
 import 'package:absensi/presentation/bloc/auth/auth_bloc.dart';
+import 'package:absensi/presentation/pages/attendance/attendance_page.dart';
 import 'package:absensi/presentation/pages/device/device_list_page.dart';
 import 'package:absensi/presentation/pages/settings/settings_page.dart';
 import 'package:absensi/presentation/pages/student/student_list_page.dart';
@@ -57,6 +58,13 @@ class HomePage extends StatelessWidget {
               ),
               const SpaceHeight(24),
               if (user?.isAdmin ?? false) ...[
+                _MenuTile(
+                  icon: Icons.fact_check_outlined,
+                  title: 'Kehadiran',
+                  subtitle: 'Pantau absensi murid dan guru, per tanggal',
+                  onTap: () => context.push(const AttendancePage()),
+                ),
+                const SpaceHeight(12),
                 _MenuTile(
                   icon: Icons.badge_outlined,
                   title: 'Murid dan kartu',
