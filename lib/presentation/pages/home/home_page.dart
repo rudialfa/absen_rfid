@@ -2,6 +2,7 @@ import 'package:absensi/core/core.dart';
 import 'package:absensi/presentation/bloc/auth/auth_bloc.dart';
 import 'package:absensi/presentation/pages/attendance/attendance_page.dart';
 import 'package:absensi/presentation/pages/device/device_list_page.dart';
+import 'package:absensi/presentation/pages/device/device_setup_page.dart';
 import 'package:absensi/presentation/pages/settings/settings_page.dart';
 import 'package:absensi/presentation/pages/student/student_list_page.dart';
 import 'package:flutter/material.dart';
@@ -77,6 +78,14 @@ class HomePage extends StatelessWidget {
                   title: 'Perangkat (ESP32)',
                   subtitle: 'Tambah perangkat, device key, ganti nama, hapus',
                   onTap: () => context.push(const DeviceListPage()),
+                ),
+                const SpaceHeight(12),
+                _MenuTile(
+                  icon: Icons.bluetooth_searching,
+                  title: 'Setup ESP32 (BLE)',
+                  subtitle:
+                      'Kirim Wi-Fi, alamat server, dan device key ke ESP32',
+                  onTap: () => context.push(const DeviceSetupPage()),
                 ),
                 const SpaceHeight(12),
                 _MenuTile(

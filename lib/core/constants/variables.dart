@@ -5,7 +5,7 @@ class Variables {
 
   // Local development
   // HP asli : IP laptop dari `ipconfig`. Emulator : http://10.0.2.2:8000
-  static const String baseUrl = 'http://192.168.1.137:8000';
+  static const String baseUrl = 'http://192.168.1.37:8000';
 
   // Production
   // static const String baseUrl = 'https://absen.milosgo.com';
