@@ -155,16 +155,20 @@ class _ScanViewState extends State<_ScanView> {
                     ),
                   ],
                 ),
-                alreadyUsed: (uid, ownerName, ownerType) => _status(
+                alreadyUsed: (uid, ownerName, ownerType, otherSchool) =>
+                    _status(
                   leading: const Icon(
                     Icons.error_outline,
                     size: 80,
                     color: AppColors.red,
                   ),
                   title: 'Kartu ini sudah dipakai',
-                  subtitle: 'Pemilik: ${ownerName ?? '-'} '
-                      '(${ownerType == 'teacher' ? 'guru' : 'murid'}).\n'
-                      'Gunakan kartu lain.',
+                  subtitle: otherSchool
+                      ? 'Kartu ini sudah terdaftar di sekolah lain.\n'
+                          'Gunakan kartu lain.'
+                      : 'Pemilik: ${ownerName ?? '-'} '
+                          '(${ownerType == 'teacher' ? 'guru' : 'murid'}).\n'
+                          'Gunakan kartu lain.',
                   uid: uid,
                   actions: [
                     Button.outlined(onPressed: _restart, label: 'Scan ulang'),

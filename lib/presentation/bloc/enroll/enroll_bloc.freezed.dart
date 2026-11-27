@@ -470,7 +470,8 @@ extension EnrollStatePatterns on EnrollState {
     TResult Function(int expiresIn)? waiting,
     TResult Function(String uid)? writing,
     TResult Function(String uid)? ready,
-    TResult Function(String uid, String? ownerName, String? ownerType)?
+    TResult Function(
+            String uid, String? ownerName, String? ownerType, bool otherSchool)?
         alreadyUsed,
     TResult Function()? expired,
     TResult Function(String message)? failed,
@@ -489,7 +490,8 @@ extension EnrollStatePatterns on EnrollState {
       case _Ready() when ready != null:
         return ready(_that.uid);
       case _AlreadyUsed() when alreadyUsed != null:
-        return alreadyUsed(_that.uid, _that.ownerName, _that.ownerType);
+        return alreadyUsed(
+            _that.uid, _that.ownerName, _that.ownerType, _that.otherSchool);
       case _Expired() when expired != null:
         return expired();
       case _Failed() when failed != null:
@@ -519,7 +521,8 @@ extension EnrollStatePatterns on EnrollState {
     required TResult Function(int expiresIn) waiting,
     required TResult Function(String uid) writing,
     required TResult Function(String uid) ready,
-    required TResult Function(String uid, String? ownerName, String? ownerType)
+    required TResult Function(
+            String uid, String? ownerName, String? ownerType, bool otherSchool)
         alreadyUsed,
     required TResult Function() expired,
     required TResult Function(String message) failed,
@@ -537,7 +540,8 @@ extension EnrollStatePatterns on EnrollState {
       case _Ready():
         return ready(_that.uid);
       case _AlreadyUsed():
-        return alreadyUsed(_that.uid, _that.ownerName, _that.ownerType);
+        return alreadyUsed(
+            _that.uid, _that.ownerName, _that.ownerType, _that.otherSchool);
       case _Expired():
         return expired();
       case _Failed():
@@ -566,7 +570,8 @@ extension EnrollStatePatterns on EnrollState {
     TResult? Function(int expiresIn)? waiting,
     TResult? Function(String uid)? writing,
     TResult? Function(String uid)? ready,
-    TResult? Function(String uid, String? ownerName, String? ownerType)?
+    TResult? Function(
+            String uid, String? ownerName, String? ownerType, bool otherSchool)?
         alreadyUsed,
     TResult? Function()? expired,
     TResult? Function(String message)? failed,
@@ -584,7 +589,8 @@ extension EnrollStatePatterns on EnrollState {
       case _Ready() when ready != null:
         return ready(_that.uid);
       case _AlreadyUsed() when alreadyUsed != null:
-        return alreadyUsed(_that.uid, _that.ownerName, _that.ownerType);
+        return alreadyUsed(
+            _that.uid, _that.ownerName, _that.ownerType, _that.otherSchool);
       case _Expired() when expired != null:
         return expired();
       case _Failed() when failed != null:
@@ -825,11 +831,17 @@ class __$ReadyCopyWithImpl<$Res> implements _$ReadyCopyWith<$Res> {
 /// @nodoc
 
 class _AlreadyUsed implements EnrollState {
-  const _AlreadyUsed({required this.uid, this.ownerName, this.ownerType});
+  const _AlreadyUsed(
+      {required this.uid,
+      this.ownerName,
+      this.ownerType,
+      this.otherSchool = false});
 
   final String uid;
   final String? ownerName;
   final String? ownerType;
+  @JsonKey()
+  final bool otherSchool;
 
   /// Create a copy of EnrollState
   /// with the given fields replaced by the non-null parameter values.
@@ -847,15 +859,18 @@ class _AlreadyUsed implements EnrollState {
             (identical(other.ownerName, ownerName) ||
                 other.ownerName == ownerName) &&
             (identical(other.ownerType, ownerType) ||
-                other.ownerType == ownerType));
+                other.ownerType == ownerType) &&
+            (identical(other.otherSchool, otherSchool) ||
+                other.otherSchool == otherSchool));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, uid, ownerName, ownerType);
+  int get hashCode =>
+      Object.hash(runtimeType, uid, ownerName, ownerType, otherSchool);
 
   @override
   String toString() {
-    return 'EnrollState.alreadyUsed(uid: $uid, ownerName: $ownerName, ownerType: $ownerType)';
+    return 'EnrollState.alreadyUsed(uid: $uid, ownerName: $ownerName, ownerType: $ownerType, otherSchool: $otherSchool)';
   }
 }
 
@@ -866,7 +881,8 @@ abstract mixin class _$AlreadyUsedCopyWith<$Res>
           _AlreadyUsed value, $Res Function(_AlreadyUsed) _then) =
       __$AlreadyUsedCopyWithImpl;
   @useResult
-  $Res call({String uid, String? ownerName, String? ownerType});
+  $Res call(
+      {String uid, String? ownerName, String? ownerType, bool otherSchool});
 }
 
 /// @nodoc
@@ -883,6 +899,7 @@ class __$AlreadyUsedCopyWithImpl<$Res> implements _$AlreadyUsedCopyWith<$Res> {
     Object? uid = null,
     Object? ownerName = freezed,
     Object? ownerType = freezed,
+    Object? otherSchool = null,
   }) {
     return _then(_AlreadyUsed(
       uid: null == uid
@@ -897,6 +914,10 @@ class __$AlreadyUsedCopyWithImpl<$Res> implements _$AlreadyUsedCopyWith<$Res> {
           ? _self.ownerType
           : ownerType // ignore: cast_nullable_to_non_nullable
               as String?,
+      otherSchool: null == otherSchool
+          ? _self.otherSchool
+          : otherSchool // ignore: cast_nullable_to_non_nullable
+              as bool,
     ));
   }
 }

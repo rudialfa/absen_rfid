@@ -14,11 +14,13 @@ class EnrollState with _$EnrollState {
   /// Token sudah tertulis, kartu siap dipakai
   const factory EnrollState.ready(String uid) = _Ready;
 
-  /// Kartu sudah dipakai murid atau guru lain
+  /// Kartu sudah dipakai murid atau guru lain. [otherSchool] true kalau milik
+  /// sekolah lain: nama pemilik tidak diketahui.
   const factory EnrollState.alreadyUsed({
     required String uid,
     String? ownerName,
     String? ownerType,
+    @Default(false) bool otherSchool,
   }) = _AlreadyUsed;
 
   const factory EnrollState.expired() = _Expired;

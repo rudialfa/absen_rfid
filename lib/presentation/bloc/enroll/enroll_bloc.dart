@@ -93,6 +93,7 @@ class EnrollBloc extends Bloc<EnrollEvent, EnrollState> {
               uid: c.uid,
               ownerName: c.ownerName,
               ownerType: c.ownerType,
+              otherSchool: c.otherSchool,
             ));
             return;
           }

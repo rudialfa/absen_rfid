@@ -7,12 +7,16 @@ class EnrollCapturedModel {
     required this.registered,
     this.ownerType,
     this.ownerName,
+    this.otherSchool = false,
   });
 
   final String uid;
   final bool registered; // true = kartu sudah dipakai murid atau guru
   final String? ownerType; // student | teacher
   final String? ownerName;
+
+  /// true = kartu sudah dipakai di sekolah lain (nama pemilik tidak dikirim server)
+  final bool otherSchool;
 
   factory EnrollCapturedModel.fromMap(Map<String, dynamic> json) {
     final uid = json['uid'];
@@ -30,6 +34,7 @@ class EnrollCapturedModel {
       registered: registered,
       ownerType: type is String ? type : null,
       ownerName: name is String ? name : null,
+      otherSchool: json['other_school'] == true,
     );
   }
 }

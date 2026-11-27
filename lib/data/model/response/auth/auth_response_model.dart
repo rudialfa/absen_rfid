@@ -6,12 +6,18 @@ class AuthUserModel {
     required this.name,
     required this.email,
     required this.role,
+    this.schoolId,
+    this.schoolName,
   });
 
   final int id;
   final String name;
   final String email;
-  final String role; // admin | teacher | guardian
+  final String role; // super_admin | admin | teacher | guardian
+
+  /// Sekolah akun ini. Kosong untuk super_admin.
+  final int? schoolId;
+  final String? schoolName;
 
   factory AuthUserModel.fromMap(Map<String, dynamic> json) {
     final id = json['id'];
@@ -23,7 +29,17 @@ class AuthUserModel {
       throw const FormatException('Data user tidak lengkap');
     }
 
-    return AuthUserModel(id: id, name: name, email: email, role: role);
+    final schoolId = json['school_id'];
+    final schoolName = json['school'];
+
+    return AuthUserModel(
+      id: id,
+      name: name,
+      email: email,
+      role: role,
+      schoolId: schoolId is int ? schoolId : null,
+      schoolName: schoolName is String ? schoolName : null,
+    );
   }
 
   Map<String, dynamic> toMap() => {
@@ -31,13 +47,17 @@ class AuthUserModel {
         'name': name,
         'email': email,
         'role': role,
+        'school_id': schoolId,
+        'school': schoolName,
       };
 
+  bool get isSuperAdmin => role == 'super_admin';
   bool get isAdmin => role == 'admin';
   bool get isTeacher => role == 'teacher';
   bool get isGuardian => role == 'guardian';
 
   String get roleLabel => switch (role) {
+        'super_admin' => 'Pengelola sistem',
         'admin' => 'Admin sekolah',
         'teacher' => 'Guru',
         'guardian' => 'Wali murid',
@@ -50,10 +70,12 @@ class AuthUserModel {
       other.id == id &&
       other.name == name &&
       other.email == email &&
-      other.role == role;
+      other.role == role &&
+      other.schoolId == schoolId &&
+      other.schoolName == schoolName;
 
   @override
-  int get hashCode => Object.hash(id, name, email, role);
+  int get hashCode => Object.hash(id, name, email, role, schoolId, schoolName);
 }
 
 /// Jawaban POST /api/login

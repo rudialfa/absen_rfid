@@ -5,6 +5,8 @@ import 'package:absensi/presentation/pages/device/device_list_page.dart';
 import 'package:absensi/presentation/pages/device/device_setup_page.dart';
 import 'package:absensi/presentation/pages/settings/settings_page.dart';
 import 'package:absensi/presentation/pages/student/student_list_page.dart';
+import 'package:absensi/presentation/pages/super/school_list_page.dart';
+import 'package:absensi/presentation/pages/teacher/teacher_list_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -31,6 +33,7 @@ class HomePage extends StatelessWidget {
             authenticated: (u) => u,
             orElse: () => null,
           );
+          final schoolName = user?.schoolName;
 
           return ListView(
             padding: const EdgeInsets.all(16),
@@ -53,12 +56,30 @@ class HomePage extends StatelessWidget {
                   ),
                   const SpaceHeight(4),
                   Text(user?.email ?? ''),
+                  if (schoolName != null) ...[
+                    const SpaceHeight(4),
+                    Text(
+                      schoolName,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.gray,
+                      ),
+                    ),
+                  ],
                   const SpaceHeight(12),
                   Chip(label: Text(user?.roleLabel ?? '-')),
                 ],
               ),
               const SpaceHeight(24),
-              if (user?.isAdmin ?? false) ...[
+              if (user?.isSuperAdmin ?? false) ...[
+                _MenuTile(
+                  icon: Icons.school_outlined,
+                  title: 'Sekolah',
+                  subtitle:
+                      'Tambah sekolah, admin sekolah, aktif atau nonaktif, kunci kartu',
+                  onTap: () => context.push(const SchoolListPage()),
+                ),
+              ] else if (user?.isAdmin ?? false) ...[
                 _MenuTile(
                   icon: Icons.fact_check_outlined,
                   title: 'Kehadiran',
@@ -71,6 +92,14 @@ class HomePage extends StatelessWidget {
                   title: 'Murid dan kartu',
                   subtitle: 'Tambah murid, daftarkan kartu, ganti kartu hilang',
                   onTap: () => context.push(const StudentListPage()),
+                ),
+                const SpaceHeight(12),
+                _MenuTile(
+                  icon: Icons.co_present_outlined,
+                  title: 'Guru dan kartu',
+                  subtitle:
+                      'Tambah guru, daftarkan kartu, kelas yang diampu, reset password',
+                  onTap: () => context.push(const TeacherListPage()),
                 ),
                 const SpaceHeight(12),
                 _MenuTile(
